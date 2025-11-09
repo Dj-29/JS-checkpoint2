@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Functions Assignment</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f8f9fa;
+        padding: 30px;
+        color: #333;
+      }
+      h1 {
+        text-align: center;
+        color: #0078d7;
+      }
+      .section {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        border-radius: 10px;
+        max-width: 700px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      pre {
+        background: #eee;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript Functions Assignment</h1>
+
+    <div id="output" class="section"></div>
+
+    <script>
+      // =====================
+      // STRING FUNCTIONS
+      // =====================
+
+      function reverseString(str) {
+        return str.split("").reverse().join("");
+      }
+
+      function countCharacters(str) {
+        return str.length;
+      }
+
+      function capitalizeWords(sentence) {
+        return sentence
+          .split(" ")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
+      }
+
+      // =====================
+      // ARRAY FUNCTIONS
+      // =====================
+
+      function findMax(arr) {
+        return Math.max(...arr);
+      }
+
+      function findMin(arr) {
+        return Math.min(...arr);
+      }
+
+      function sumArray(arr) {
+        return arr.reduce((sum, num) => sum + num, 0);
+      }
+
+      function filterArray(arr, conditionFn) {
+        return arr.filter(conditionFn);
+      }
+
+      // =====================
+      // MATH FUNCTIONS
+      // =====================
+
+      function factorial(n) {
+        if (n < 0) return undefined;
+        if (n === 0) return 1;
+        return n * factorial(n - 1);
+      }
+
+      function isPrime(num) {
+        if (num <= 1) return false;
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+          if (num % i === 0) return false;
+        }
+        return true;
+      }
+
+      function fibonacci(n) {
+        const sequence = [0, 1];
+        for (let i = 2; i < n; i++) {
+          sequence.push(sequence[i - 1] + sequence[i - 2]);
+        }
+        return sequence.slice(0, n);
+      }
+
+      // =====================
+      // DISPLAY RESULTS
+      // =====================
+
+      const numbers = [1, 5, 3, 9, 2];
+      const str = "hello world";
+
+      const results = `
+<h2>String Manipulation Functions</h2>
+<pre>
+Reverse String ("hello") → ${reverseString("hello")}
+Count Characters ("hello world") → ${countCharacters(str)}
+Capitalize Words ("hello world") → ${capitalizeWords(str)}
+</pre>
+
+<h2>Array Functions</h2>
+<pre>
+Array: [${numbers.join(", ")}]
+Find Maximum → ${findMax(numbers)}
+Find Minimum → ${findMin(numbers)}
+Sum of Array → ${sumArray(numbers)}
+Filter (>3) → [${filterArray(numbers, (x) => x > 3)}]
+</pre>
+
+<h2>Mathematical Functions</h2>
+<pre>
+Factorial (5) → ${factorial(5)}
+Is Prime (7) → ${isPrime(7)}
+Fibonacci (10 terms) → [${fibonacci(10).join(", ")}]
+</pre>
+`;
+
+      document.getElementById("output").innerHTML = results;
+    </script>
+  </body>
+</html>
